@@ -572,3 +572,30 @@ button:hover:not(:disabled) {
   line-height: 1.4;
   box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
+
+/* Responsive sizing: grows with the side panel, then stops */
+:root {
+  --text: clamp(13px, 1.6vw + 6.6px, 16px);
+}
+
+.timer-card { width: min(92%, 480px); max-width: 480px; }
+
+.logo-main, .pixel-heading { font-size: clamp(30px, 7vw, 40px); }
+.logo-sub { font-size: clamp(20px, 4.6vw, 27px); }
+
+.ai-header p,
+.chat-area,
+.user-message,
+.ai-message,
+.input-area textarea,
+.action-btn,
+.nav-tab,
+.quiz-option,
+.note-item,
+.notes-section h4,
+button { font-size: var(--text); }
+
+.study-card h3 { font-size: calc(var(--text) + 2px); }
+.flashcard { font-size: calc(var(--text) + 4px); }
+.study-pet { width: clamp(130px, 30vw, 170px); }
+.timer-display { font-size: clamp(72px, 18vw, 96px); }
