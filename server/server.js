@@ -9,7 +9,7 @@ import Groq from "groq-sdk"
 const app = express()
 
 app.use(cors())
-app.use(express.json())
+app.use(express.json({ limit: '10mb' }))
 
 // Groq client - API key lives here only, never in the browser
 const groq = new Groq({
@@ -250,6 +250,12 @@ Whenever mentioning websites or resources, always use Markdown links:
 `
 
 
+// Groq's free plan allows only a small number of tokens per minute,
+// so very long documents and webpages are shortened before sending
+const MAX_CONTEXT_CHARS = 14000
+const trim = (text = '') => text.slice(0, MAX_CONTEXT_CHARS)
+
+
 app.post('/api/webpage', async (req, res) => {
 
   try {
@@ -312,6 +318,7 @@ app.post('/api/chat', async (req, res) => {
     const { chatHistory, fileContent, webpageContent, currentPage } = req.body
 
     const conversation = chatHistory
+      .slice(-10)
       .map(msg => msg.sender + ': ' + msg.text)
       .join('\n')
 
@@ -327,7 +334,7 @@ IMPORTANT:
 
 Uploaded document:
 
-${fileContent}
+${trim(fileContent)}
 `
     } else if (webpageContent) {
       contextSection = `
@@ -339,7 +346,7 @@ IMPORTANT:
 
 Webpage:
 
-${webpageContent}
+${trim(webpageContent)}
 `
     } else if (currentPage) {
       contextSection = `
@@ -353,13 +360,14 @@ ${currentPage.url}
 
 Content:
 
-${currentPage.content}
+${trim(currentPage.content)}
 `
     }
 
     
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
+      reasoning_effort: 'low',
       temperature: 0.7,
       messages: [
         {

@@ -4,6 +4,7 @@ export default defineManifest({
   manifest_version: 3,
   name: "StudyBuddy",
   version: "1.0.0",
+  description: "AI study assistant with summaries, notes, flashcards, quizzes and a Pomodoro timer.",
   icons: {
     "16": "src/assets/icon16.png",
     "32": "src/assets/icon32.png",
@@ -25,9 +26,6 @@ export default defineManifest({
     },
 
   permissions: [
-    "storage",
-    "activeTab",
-    "tabs",
     "scripting",
     "sidePanel"
   ],
@@ -39,12 +37,5 @@ export default defineManifest({
   background: {
     service_worker: "src/extension/background.js",
     type: "module"
-  },
-
-  content_scripts: [
-    {
-      matches: ["<all_urls>"],
-      js: ["src/extension/content.js"]
-    }
-  ]
+  }
 });

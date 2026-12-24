@@ -91,7 +91,7 @@ GROQ_API_KEY=your_groq_api_key
 Create a `.env.local` file in the project root (points the extension at the backend)
 
 ```env
-VITE_API_URL=http://localhost:3000
+VITE_API_URL=https://studybuddy-api-h7s7.onrender.com
 ```
 
 Run the development server
