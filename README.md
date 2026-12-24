@@ -1,149 +1,68 @@
 # 🌸 StudyBuddy
 
-A cozy pixel-themed AI study companion built as a **Chrome Side Panel Extension** to make studying more organized, interactive, and enjoyable.
-
-StudyBuddy combines AI-powered learning tools, webpage analysis, document support, and productivity features in one place, so you can focus on learning without constantly switching between tabs.
-
----
-
-## 📷 Preview
-
-> Add screenshots or a short demo GIF here.
-
----
+A cozy pixel-themed AI study companion that lives in Chrome’s side panel.
 
 ## ✨ Features
 
-### AI Study Assistant
+- AI chat that can use the webpage you’re on, a website link, or a PDF/TXT file
+- Summaries, study notes, flashcards and quizzes
+- Copy, TXT and PDF export
+- Pomodoro timer with sounds and a study pet
 
-Generate study material from:
+## 💖 Why I Built This
 
-- PDF files
-- Text notes
-- Website URLs
-- The webpage you're currently viewing
-
-AI-powered tools include:
-
-- Smart Summaries
-- Study Notes
-- Flashcards
-- Quiz Generation
-- Concept Explanations
-- Current Webpage Analysis
-- Markdown Rendering
-- Clickable Learning Resources
-- Copy to Clipboard
-- Export as TXT
-- Export as PDF
-
-### Productivity
-
-- Pomodoro Study Timer
-- Study & Break Completion Sounds
-- Clean, distraction-free workspace
-
-### Design
-
-- Cozy pastel pixel-inspired UI
-- Simple and minimal interface
-- Built directly into Chrome's side panel
-
----
+I wanted one place for everything I use while studying, instead of constantly switching between websites and tabs.
 
 ## 🛠 Tech Stack
 
-- React
-- Vite
-- JavaScript
-- HTML & CSS
-- Chrome Extensions API
-- Groq API (Llama 3.3 70B)
+React, Vite, Chrome Extensions API (Manifest V3), Express, Groq API (GPT-OSS 120B)
 
----
-
-## 🚀 Getting Started
-
-Clone the repository
+## 🚀 Run It Yourself
 
 ```bash
 git clone https://github.com/IshiPathak/studybuddy.git
-```
-
-Move into the project
-
-```bash
 cd studybuddy
-```
-
-Install dependencies
-
-```bash
 npm install
+npm install --prefix server
 ```
 
-Create a `server/.env` file (API key stays on the backend — never in the browser)
+Create `server/.env`:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Create a `.env.local` file in the project root (points the extension at the backend)
+Create `.env.local` in the project root:
 
 ```env
-VITE_API_URL=https://studybuddy-api-h7s7.onrender.com
+VITE_API_URL=http://localhost:3000
 ```
 
-Run the development server
+Start the server and keep it running:
 
 ```bash
-npm run dev
+cd server
+npm start
 ```
 
-Build the extension
+In a second terminal, from the project root:
 
 ```bash
 npm run build
 ```
 
-Then open **chrome://extensions**, enable **Developer Mode**, click **Load unpacked**, and select the generated `dist` folder.
+Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `dist` folder.
 
----
+## 🌱 Future Ideas
 
-## 📌 Features
+- Study streaks, focus music, and more themes and pets
+- Chat history and cloud sync
+- YouTube summaries, image text reading and spaced repetition
 
-- AI Chat Assistant
-- Current Webpage Reader
-- Website URL Reader
-- PDF Support
-- TXT Support
-- Smart Summaries
-- Study Notes
-- Flashcards
-- Quiz Generator
-- Markdown Rendering
-- Learning Resource Links
-- Copy, TXT & PDF Export
-- Pomodoro Timer
+## ⚠️ Limits
 
----
+StudyBuddy runs on free plans, so the first reply can be slow, daily usage is limited and only the first part of long documents is read.
 
-## 🌱 Possible Future Improvements
+## 🔒 Privacy
 
-- Study Streaks
-- Focus Music & Ambient Sounds
-- Multiple Themes & Pets
-- User Accounts & Cloud Sync
-- AI Chat History
-- YouTube Video Summaries
-- Highlight & Explain Selected Text
-- OCR Support for Images
-- Spaced Repetition Flashcards
-
----
-
-## 💖 Why I Built This
-
-I wanted one place for everything I use while studying instead of constantly switching between different websites and tabs.
-
-StudyBuddy brings together AI-powered learning tools, document support, webpage analysis, and a built-in Pomodoro timer inside a Chrome side panel, making studying more organized, interactive, and enjoyable.
+See [PRIVACY.md](PRIVACY.md).
