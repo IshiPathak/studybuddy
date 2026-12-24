@@ -134,7 +134,7 @@ function Timer() {
       <div className="timer-card pomodoro-card">
 
         <h1 className="pixel-heading">
-          StuddyBuddy
+          StudyBuddy
         </h1>
         <img
           className="study-pet"
